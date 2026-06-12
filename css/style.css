@@ -57,10 +57,11 @@ body {
 
 .dashboard-grid {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   grid-template-areas:
-    "greeting"
-    "middle"
-    "links";
+    "greeting greeting"
+    "middle middle"
+    "links .";
   gap: var(--gap);
   max-width: 1100px;
   margin: 0 auto;
