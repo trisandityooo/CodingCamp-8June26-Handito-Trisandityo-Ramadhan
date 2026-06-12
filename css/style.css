@@ -1,5 +1,5 @@
 /*
- * To-Do Life Dashboard â€” Stylesheet
+ * To-Do Life Dashboard — Stylesheet
  * All styles for the dashboard UI.
  */
 
@@ -60,30 +60,32 @@ body {
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
     "greeting greeting"
-    "middle middle"
-    "links .";
+    "timer    tasks"
+    "links    .";
   gap: var(--gap);
   max-width: 1100px;
   margin: 0 auto;
 }
 
 #clock-card  { grid-area: greeting; }
-.middle-row  { grid-area: middle; }
+#timer-card  { grid-area: timer; }
+#task-card   { grid-area: tasks; }
 #links-card  { grid-area: links; }
 
-/* === MIDDLE ROW â€” TWO-COLUMN LAYOUT === */
-
 .middle-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--gap);
+  display: contents;
 }
 
-/* === RESPONSIVE â€” SINGLE COLUMN BELOW 768px === */
+/* === RESPONSIVE — SINGLE COLUMN BELOW 768px === */
 
 @media (max-width: 767px) {
-  .middle-row {
+  .dashboard-grid {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "greeting"
+      "timer"
+      "tasks"
+      "links";
   }
 }
 
@@ -96,7 +98,7 @@ body {
   padding: 24px;
 }
 
-/* === CLOCK CARD â€” CENTERED GREETING === */
+/* === CLOCK CARD — CENTERED GREETING === */
 
 #clock-card {
   text-align: center;
@@ -125,7 +127,7 @@ body {
   margin-bottom: 20px;
 }
 
-/* Name input + buttons row â€” centered, compact */
+/* Name input + buttons row — centered, compact */
 #clock-card .name-row {
   display: flex;
   justify-content: center;
