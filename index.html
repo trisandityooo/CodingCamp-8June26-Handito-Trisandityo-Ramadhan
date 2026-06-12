@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do Life Dashboard</title>
+
+  <!-- Inline theme bootstrap — synchronous, before CSS to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Storage error banner — hidden by default -->
+  <div id="storage-error-banner" class="hidden" role="alert" aria-live="assertive">
+    <span id="storage-error-message"></span>
+    <button id="storage-error-close" aria-label="Close error banner">×</button>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- Clock / Greeting card -->
+    <div id="clock-card" class="card">
+      <h2>Dashboard</h2>
+      <div id="time-display"></div>
+      <div id="date-display"></div>
+      <div id="greeting-display"></div>
+      <input id="name-input" type="text" placeholder="Enter your name" aria-label="Your name" />
+      <button id="save-name-btn" aria-label="Save name">Save</button>
+      <button id="theme-toggle" aria-label="Toggle light/dark theme">🌙 Dark Mode</button>
+    </div>
+
+    <div class="middle-row">
+
+      <!-- Focus Timer card -->
+      <div id="timer-card" class="card">
+        <h2>Focus Timer</h2>
+        <div id="timer-display">25:00</div>
+        <p id="timer-status" class="hidden"></p>
+        <div class="timer-controls">
+          <button id="timer-start" aria-label="Start timer">Start</button>
+          <button id="timer-stop" aria-label="Stop timer">Stop</button>
+          <button id="timer-reset" aria-label="Reset timer">Reset</button>
+        </div>
+      </div>
+
+      <!-- Task Manager card -->
+      <div id="task-card" class="card">
+        <h2>Tasks</h2>
+        <div class="task-input-row">
+          <input id="task-input" type="text" maxlength="200" placeholder="Add a new task…" aria-label="New task name" />
+          <button id="add-task-btn" aria-label="Add task">Add</button>
+        </div>
+        <p id="task-warning" class="warning hidden" role="alert"></p>
+        <ul id="task-list" aria-label="Task list"></ul>
+      </div>
+
+    </div><!-- /.middle-row -->
+
+    <!-- Quick Links card -->
+    <div id="links-card" class="card">
+      <h2>Quick Links</h2>
+      <div class="links-input-row">
+        <input id="link-name-input" type="text" maxlength="100" placeholder="Link name" aria-label="Link name" />
+        <input id="link-url-input" type="url" maxlength="2048" placeholder="https://example.com" aria-label="Link URL" />
+        <button id="add-link-btn" aria-label="Add link">Add Link</button>
+      </div>
+      <p id="link-warning" class="warning hidden" role="alert"></p>
+      <div id="links-list" role="list" aria-label="Saved links"></div>
+    </div>
+
+  </div><!-- /.dashboard-grid -->
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
