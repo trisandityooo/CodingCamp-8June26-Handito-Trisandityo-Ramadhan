@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>To-Do Life Dashboard</title>
-
-  <!-- Inline theme bootstrap — synchronous, before CSS to prevent FOUC -->
   <script>
     (function () {
       try {
@@ -14,32 +12,29 @@
       } catch (e) {}
     })();
   </script>
-
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
-  <!-- Storage error banner — hidden by default -->
+  <!-- Storage error banner -->
   <div id="storage-error-banner" class="hidden" role="alert" aria-live="assertive">
     <span id="storage-error-message"></span>
     <button id="storage-error-close" aria-label="Close error banner">×</button>
   </div>
 
   <div class="dashboard-grid">
-
     <!-- Clock / Greeting card -->
     <div id="clock-card" class="card">
-      <h2>Dashboard</h2>
       <div id="time-display"></div>
       <div id="date-display"></div>
       <div id="greeting-display"></div>
-      <input id="name-input" type="text" placeholder="Enter your name" aria-label="Your name" />
-      <button id="save-name-btn" aria-label="Save name">Save</button>
-      <button id="theme-toggle" aria-label="Toggle light/dark theme">🌙 Dark Mode</button>
+      <div class="name-row">
+        <input id="name-input" type="text" placeholder="Enter your name" aria-label="Your name" />
+        <button id="save-name-btn" aria-label="Save name">Save</button>
+        <button id="theme-toggle" aria-label="Toggle light/dark theme">🌙 Dark Mode</button>
+      </div>
     </div>
 
     <div class="middle-row">
-
       <!-- Focus Timer card -->
       <div id="timer-card" class="card">
         <h2>Focus Timer</h2>
@@ -62,8 +57,7 @@
         <p id="task-warning" class="warning hidden" role="alert"></p>
         <ul id="task-list" aria-label="Task list"></ul>
       </div>
-
-    </div><!-- /.middle-row -->
+    </div>
 
     <!-- Quick Links card -->
     <div id="links-card" class="card">
@@ -76,8 +70,7 @@
       <p id="link-warning" class="warning hidden" role="alert"></p>
       <div id="links-list" role="list" aria-label="Saved links"></div>
     </div>
-
-  </div><!-- /.dashboard-grid -->
+  </div>
 
   <script src="js/script.js" defer></script>
 </body>
